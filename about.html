@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – My Portfolio</title>
+
+  <!-- ============================================================
+    ★ HOW TO FIND CSS FOR THIS PAGE  (read me!)
+    ──────────────────────────────────────────────────────────
+    All styles for this page live in:  css/about.css
+
+    TO FIND THE STYLE FOR AN ELEMENT ON THIS PAGE:
+
+      1. Look at the element in the HTML and find its class.
+         Example:  <section class="page-hero">
+         The class is:  page-hero
+
+      2. Open css/about.css
+
+      3. Press Cmd+F (Mac) or Ctrl+F (Windows) to search.
+         IMPORTANT — put a DOT before the class name:
+           Search:  .page-hero   ← correct (usually 1 rule)
+           Search:  page-hero    ← too many matches
+           Search:  hero         ← way too many matches
+
+    PAGE SECTIONS (in order they appear in css/about.css):
+
+      1. VARIABLES & RESET  →  :root, body
+      2. HEADER             →  header, .brand, .desktop-nav
+      3. PAGE HERO          →  .page-hero, .page-hero h1
+      4. BIO SPLIT          →  .bio-split, .bio-text, .bio-photo
+      5. SKILLS GRID        →  .skills-grid, .skill-card
+      6. TIMELINE           →  .timeline, .timeline-item
+      7. VALUES             →  .values, .value-card
+      8. CTA & FOOTER       →  .cta-band, footer
+      9. ANIMATIONS         →  @keyframes, @media queries
+
+    TIP: Jump to a section by searching for the number with a
+    period (e.g. "4.") or the section title (e.g. "HERO").
+  ============================================================ -->
+  <link rel="stylesheet" href="css/about.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <a class="brand" href="index.html">
+      Susan<span> Pandey</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="multimedia.html">Multimedia</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="mobile-toggle" aria-label="Open menu" onclick="toggleMobileNav()"><span></span></button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html"      onclick="toggleMobileNav()">Home</a>
+    <a href="about.html" class="active" onclick="toggleMobileNav()">About</a>
+    <a href="projects.html"   onclick="toggleMobileNav()">Projects</a>
+    <a href="multimedia.html" onclick="toggleMobileNav()">Multimedia</a>
+    <a href="contact.html"    onclick="toggleMobileNav()">Contact</a>
+  </nav>
+
+  <main style="padding-top:64px;">
+
+    <!-- ── PAGE HERO ──
+      Pick ONE background style by setting the section's class:
+         class="page-hero hero-gradient"  →  animated gradient (no asset)
+         class="page-hero hero-image"     →  uncomment the <img>  below
+         class="page-hero hero-video"     →  uncomment the <video> below
+      Only ONE media element should be active at a time.
+    ── -->
+    <section class="page-hero hero-video">
+
+      <!-- (B) IMAGE OPTION — uncomment, set class="page-hero hero-image" above
+      <img
+        class="page-hero-media"
+        src="https://placehold.co/1920x1080?text=About+Hero"
+        alt="" aria-hidden="true" />
+      -->
+
+      <!--(C) VIDEO OPTION — uncomment, set class="page-hero hero-video" above -->
+      <video
+        class="page-hero-media"
+        autoplay muted loop playsinline
+        poster="https://placehold.co/1920x1080?text=About+Hero+Video">
+        <source src="media/Hero_animatation.mp4" type="video/mp4" />
+      </video>
+      
+
+      <div class="page-hero-content">
+        <span class="page-hero-eyebrow">
+          <i class="ph-fill ph-sparkle" aria-hidden="true"></i>
+          About Me
+        </span>
+        <!-- ★ Replace with your name -->
+        <h1>Hi, I'm Susan Pandey</h1>
+        <!-- ★ Replace with your short tagline -->
+        <!-- Updated tagline to better represent my skills -->
+       <p>
+       IT student at NOVA creating responsive websites and multimedia projects
+       focused on clean design, accessibility, and real-world usability.
+          </p>
+
+        <!-- Decorative icon strip — quick visual summary of what you do -->
+        <div class="page-hero-icons" aria-hidden="true">
+            <i class="ph ph-code" title="Web Development"></i>
+            <i class="ph ph-device-mobile" title="Responsive Design"></i>
+            <i class="ph ph-film-strip" title="Video Editing"></i>
+            <i class="ph ph-paint-brush" title="Creative Design"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BIO SECTION ──
+      LEFT: Your photo
+      RIGHT: Who you are, where you are from, your goals
+      ★ Replace ALL placeholder text below ★
+    ── -->
+    <section class="bio-section">
+      <div class="bio-inner">
+
+        <!-- Profile photo -->
+        <div class="bio-photo fade-up">
+          <div class="bio-photo-frame">
+            <!--
+              HOW TO ADD YOUR PHOTO:
+              1. Save a headshot to images/profile.jpg
+              2. Remove the placeholder div below
+              3. Uncomment the img tag:
+              <img src="https://placehold.co/400x400?text=Profile+Photo" alt="Your Name" />
+            -->
+            <!-- Added my real profile photo -->
+           <img src="images/profile.jpeg" alt="Susan Pandey portrait" />
+          </div>
+        </div>
+
+        <!-- Bio text -->
+        <div class="bio-text fade-up">
+
+          <span class="section-label">My Story</span>
+
+          <!-- ★ Replace with your name -->
+          <h2>Susan Pandey</h2>
+
+          <!-- ★ Replace with your story — 2-3 paragraphs -->
+          <!-- Added my personal introduction -->
+   <p>
+  I am an IT student at Northern Virginia Community College with a growing passion
+  for web development and multimedia design. I enjoy creating clean, responsive
+  websites that are easy to use and visually engaging.
+  </p>
+
+   <p>
+  Through my coursework, I have developed skills in HTML, CSS, and basic JavaScript,
+  along with design principles such as color theory, typography, and layout. I focus
+  on building projects that are not only functional but also accessible and user-friendly.
+     </p>
+
+     <p>
+  Outside of class, I enjoy exploring new design ideas, working on creative projects,
+  and learning new technologies that help me improve as a developer and designer.
+    </p>
+
+          <!-- Fun facts grid — quick stats about you -->
+          <div class="bio-facts">
+            <!-- ★ Replace each label and value with your own info -->
+            <div class="bio-fact">
+              <div class="bio-fact-icon"><i class="ph ph-map-pin" aria-hidden="true"></i></div>
+              <div class="bio-fact-label">Location</div>
+              <div class="bio-fact-value">Northern Virginia</div>
+            </div>
+            <div class="bio-fact">
+              <div class="bio-fact-icon"><i class="ph ph-graduation-cap" aria-hidden="true"></i></div>
+              <div class="bio-fact-label">Program</div>
+              <div class="bio-fact-value">IT / Multimedia</div>
+            </div>
+            <div class="bio-fact">
+              <div class="bio-fact-icon"><i class="ph ph-star" aria-hidden="true"></i></div>
+              <div class="bio-fact-label">Semester</div>
+              <div class="bio-fact-value">Spring 2026 Web Design & Multimedia</div>
+            </div>
+            <div class="bio-fact">
+              <div class="bio-fact-icon"><i class="ph ph-lightbulb" aria-hidden="true"></i></div>
+              <div class="bio-fact-label">Passion</div>
+              <!-- ★ Replace with YOUR passion -->
+              <div class="bio-fact-value">Web Design and Editing</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS GRID ── Showcase the tools 
+     and technologies you have learned. ★ 
+     Add, remove, or replace skill cards to match YOUR skills ★ ── -->
+<!-- ── SKILLS GRID ── -->
+<section class="skills-section">
+  <div class="skills-header fade-up">
+    <span class="section-label">Skills & Tools</span>
+    <h2>What I work with</h2>
+    <p>Tools and technologies I’ve used to build websites, apps, and multimedia projects.</p>
+  </div>
+
+  <div class="skills-grid">
+
+    <!-- HTML -->
+    <div class="skill-card fade-up">
+      <div class="skill-icon"><i class="ph ph-file-html" aria-hidden="true"></i></div>
+      <div class="skill-name">HTML5</div>
+      <div class="skill-desc">
+        Building structured and semantic web pages with clean and accessible markup.
+      </div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill" style="width:90%;"></div>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="skill-card fade-up">
+      <div class="skill-icon"><i class="ph ph-file-css" aria-hidden="true"></i></div>
+      <div class="skill-name">CSS3</div>
+      <div class="skill-desc">
+        Creating responsive layouts using Flexbox, Grid, and modern styling techniques.
+      </div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill" style="width:85%;"></div>
+      </div>
+    </div>
+
+    <!-- Tailwind -->
+    <div class="skill-card fade-up">
+      <div class="skill-icon"><i class="ph ph-wind" aria-hidden="true"></i></div>
+      <div class="skill-name">Tailwind CSS</div>
+      <div class="skill-desc">
+        Designing fast and consistent interfaces using utility-first CSS framework.
+      </div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill" style="width:75%;"></div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="skill-card fade-up">
+      <div class="skill-icon"><i class="ph ph-lightning" aria-hidden="true"></i></div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-desc">
+        Adding interactivity through DOM manipulation and event-based programming.
+      </div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill" style="width:65%;"></div>
+      </div>
+    </div>
+
+    <!-- Java Programming -->
+    <div class="skill-card fade-up">
+      <div class="skill-icon"><i class="ph ph-code" aria-hidden="true"></i></div>
+      <div class="skill-name">Java Programming</div>
+      <div class="skill-desc">
+        Developed applications in ITE 120, focusing on problem-solving and building functional programs.
+      </div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill" style="width:70%;"></div>
+      </div>
+    </div>
+
+    <!-- Video Editing -->
+    <div class="skill-card fade-up">
+      <div class="skill-icon"><i class="ph ph-film-slate" aria-hidden="true"></i></div>
+      <div class="skill-name">Video Editing</div>
+      <div class="skill-desc">
+        Creating multimedia projects using storytelling, transitions, and visual composition techniques.
+      </div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill" style="width:75%;"></div>
+      </div>
+    </div>
+
+    <!-- Deployment -->
+    <div class="skill-card fade-up">
+      <div class="skill-icon"><i class="ph ph-rocket-launch" aria-hidden="true"></i></div>
+      <div class="skill-name">Netlify</div>
+      <div class="skill-desc">
+        Deploying and managing live websites, turning local projects into public links.
+      </div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill" style="width:80%;"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- ── COURSE TIMELINE ──
+      A visual history of courses / learning milestones.
+      ★ Update each item with YOUR courses and descriptions ★
+    ── -->
+    <section class="edu-section">
+      <div class="edu-inner">
+        <span class="section-label fade-up">Education</span>
+        <h2 class="fade-up">My learning journey</h2>
+
+        <div class="timeline">
+
+          <!-- CURRENT course — use class="active" on the dot -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-dot active"><i class="ph ph-star" aria-hidden="true"></i></div>
+            <div class="timeline-content">
+              <div class="meta">Current · Spring 2026</div>
+              <!-- ★ Replace with my current course -->
+              <h3>ITE 170 — Multimedia & Web Development</h3>
+              <p>
+                Building responsive websites with HTML, CSS, and Tailwind.
+                Projects include a photography grid, product landing page, and
+                this portfolio — all deployed live on Netlify.
+              </p>
+            </div>
+          </div>
+
+          <!-- COMPLETED courses / milestones -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-dot done"><i class="ph ph-check" aria-hidden="true"></i></div>
+            <div class="timeline-content">
+              <div class="meta">Fall 2026</div>
+              <!-- ★ Replace with my previous course or experience -->
+              <h3>ITP 120 — Java Programming I</h3>
+              <p>
+  Learned the fundamentals of Java programming, including variables,
+  loops, conditionals, and object-oriented concepts. Built a functional
+  application as part of the course, applying programming logic and
+  problem-solving skills in a real project.
+        </p>
+            </div>
+          </div>
+
+          <div class="timeline-item fade-up">
+            <div class="timeline-dot done"><i class="ph ph-check" aria-hidden="true"></i></div>
+            <div class="timeline-content">
+              <div class="meta">Before NOVA</div>
+              <!-- ★ High school, work, personal learning, etc. -->
+              <!-- Added my background -->
+       <h3>Interest in Technology & Design</h3>
+      <p>
+  I have always been interested in technology and creativity.
+  Over time, I became curious about how websites are built,
+  which led me to study web development and multimedia.
+      </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VALUES / APPROACH CARDS ──
+      What guides your work as a designer/developer.
+      ★ Make these YOUR values — be authentic ★
+    ── -->
+    <section class="values-section">
+      <div class="values-inner">
+        <span class="section-label fade-up">How I Work</span>
+        <h2 class="fade-up">My approach</h2>
+
+        <div class="values-grid">
+
+         <div class="value-card fade-up">
+  <div class="icon"><i class="ph ph-lightbulb" aria-hidden="true"></i></div>
+  <h3>Creative Problem Solving</h3>
+  <p>
+    I enjoy turning ideas into real projects, whether it’s building a website
+    or creating a multimedia presentation. I focus on solving problems in a
+    simple and creative way so users can easily understand and interact with my work.
+  </p>
+</div>
+
+<div class="value-card fade-up">
+  <div class="icon"><i class="ph ph-code" aria-hidden="true"></i></div>
+  <h3>Learning by Building</h3>
+  <p>
+    I learn best by doing. From creating responsive websites to building a
+    Java app in my programming class, I improve my skills through hands-on
+    projects and real practice rather than just theory.
+  </p>
+</div>
+
+<div class="value-card fade-up">
+  <div class="icon"><i class="ph ph-device-mobile" aria-hidden="true"></i></div>
+  <h3>User-Focused Design</h3>
+  <p>
+    I design with the user in mind, making sure my projects are clear,
+    responsive, and easy to use. I test layouts across different screen sizes
+    to ensure a smooth experience on both desktop and mobile devices.
+  </p>
+</div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="cta-band">
+      <div class="cta-inner fade-up">
+        <div class="cta-text">
+          <h2>Ready to see my work?</h2>
+          <p>Browse my projects to see these skills in action.</p>
+        </div>
+        <a href="projects.html" class="btn-primary">View Projects →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Susan Pandey · Web and Multimedia · NOVA Annandale</p>
+    <!-- Cross-link to a quieter version of this page. -->
+    <p style="margin-top:8px;font-size:.85rem;opacity:.8;">
+      Prefer less motion? <a href="no-animations/about.html" style="color:inherit;text-decoration:underline;">Reduced-motion version →</a>
+    </p>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      document.getElementById("mobileNav").classList.toggle("open");
+    }
+    document.addEventListener("click", function(e) {
+      const nav = document.getElementById("mobileNav");
+      const toggle = document.querySelector(".mobile-toggle");
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) nav.classList.remove("open");
+    });
+    const observer = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+    document.querySelectorAll(".fade-up").forEach(function(el) { observer.observe(el); });
+  </script>
+
+</body>
+</html>

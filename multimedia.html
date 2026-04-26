@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimedia – My Portfolio</title>
+
+  <!-- ============================================================
+    ★ HOW TO FIND CSS FOR THIS PAGE  (read me!)
+    ──────────────────────────────────────────────────────────
+    All styles for this page live in:  css/multimedia.css
+
+    TO FIND THE STYLE FOR AN ELEMENT ON THIS PAGE:
+
+      1. Look at the element in the HTML and find its class.
+         Example:  <section class="page-hero">
+         The class is:  page-hero
+
+      2. Open css/multimedia.css
+
+      3. Press Cmd+F (Mac) or Ctrl+F (Windows) to search.
+         IMPORTANT — put a DOT before the class name:
+           Search:  .page-hero   ← correct (usually 1 rule)
+           Search:  page-hero    ← too many matches
+           Search:  hero         ← way too many matches
+
+    PAGE SECTIONS (in order they appear in css/multimedia.css):
+
+       1. VARIABLES & RESET  →  :root, body
+       2. HEADER             →  header, .brand, .desktop-nav
+       3. PAGE HERO          →  .page-hero, .page-hero h1
+       4. MEDIA TYPE TABS    →  .media-tabs, .tab-btn
+       5. VIDEO GALLERY      →  .video-grid, .video-card
+       6. IMAGE GALLERY      →  .image-gallery, .photo-item
+       7. ANIMATION GALLERY  →  .animation-gallery, .animation-card
+       8. TOOLS GRID         →  .tools-grid, .tool-card
+       9. CTA & FOOTER       →  .cta-band, footer
+      10. LIGHTBOX MODAL     →  .lightbox, .lightbox-img
+      11. ANIMATIONS         →  @keyframes, @media queries
+
+    TIP: Jump to a section by searching for the number with a
+    period (e.g. "4.") or the section title (e.g. "HERO").
+  ============================================================ -->
+  <link rel="stylesheet" href="css/multimedia.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <a class="brand" href="index.html">Your<span>Portfolio</span></a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="multimedia.html" class="active">Multimedia</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="mobile-toggle" aria-label="Open menu" onclick="toggleMobileNav()"><span></span></button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html"      onclick="toggleMobileNav()">Home</a>
+    <a href="about.html"      onclick="toggleMobileNav()">About</a>
+    <a href="projects.html"   onclick="toggleMobileNav()">Projects</a>
+    <a href="multimedia.html" class="active" onclick="toggleMobileNav()">Multimedia</a>
+    <a href="contact.html"    onclick="toggleMobileNav()">Contact</a>
+  </nav>
+
+  <main style="padding-top:64px;">
+
+    <!-- ── PAGE HERO ──
+      Pick ONE background style by setting the section's class:
+         class="page-hero hero-gradient"  →  animated gradient (no asset)
+         class="page-hero hero-image"     →  uncomment the <img>  below
+         class="page-hero hero-video"     →  uncomment the <video> below
+      Only ONE media element should be active at a time.
+    ── -->
+    <section class="page-hero hero-gradient">
+
+      <!-- (B) IMAGE OPTION — uncomment, set class="page-hero hero-image" above
+      <img
+        class="page-hero-media"
+        src="https://placehold.co/1920x1080?text=Multimedia+Hero"
+        alt="" aria-hidden="true" />
+      -->
+
+      <!-- (C) VIDEO OPTION — uncomment, set class="page-hero hero-video" above
+      <video
+        class="page-hero-media"
+        autoplay muted loop playsinline
+        poster="https://placehold.co/1920x1080?text=Multimedia+Hero+Video">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+      </video>
+      -->
+
+      <div class="page-hero-content">
+        <span class="page-hero-eyebrow">Creative Work</span>
+        <h1>Multimedia</h1>
+        <p>Video, photography, animation, and interactive media I created this semester.</p>
+      </div>
+    </section>
+
+    <!-- ── SCROLLING IMAGE STRIP ──
+      Auto-scrolling preview reel. Pauses on hover.
+      ★ HOW TO ADD YOUR IMAGES:
+        Replace each .scroll-tile placeholder with one of:
+          <div class="scroll-tile"><img src="https://placehold.co/400x300?text=Your+Image" alt="..." /></div>
+          <div class="scroll-tile"><video src="https://www.w3schools.com/html/mov_bbb.mp4" autoplay muted loop playsinline></video></div>
+        For seamless looping, the markup duplicates the tile set —
+        keep both copies in sync when you swap content.
+    ── -->
+    <section class="scrolling-strip" aria-label="Featured multimedia preview">
+      <div class="scroll-track">
+
+        <!-- ── Set 1 (visible) ── -->
+        <div class="scroll-tile">
+          Add image — images/strip-1.jpg
+          <span class="scroll-tile-caption">Photo · Spring shoot</span>
+        </div>
+        <div class="scroll-tile" style="background:linear-gradient(135deg,#2a0f20,#804070);">
+          Add image — images/strip-2.jpg
+          <span class="scroll-tile-caption">Video · Title card</span>
+        </div>
+        <div class="scroll-tile" style="background:linear-gradient(135deg,#0f1a40,#1a4070);">
+          Add image — images/strip-3.jpg
+          <span class="scroll-tile-caption">Motion · Loop study</span>
+        </div>
+        <div class="scroll-tile" style="background:linear-gradient(135deg,#1a0f2e,#4a90e2);">
+          Add image — images/strip-4.jpg
+          <span class="scroll-tile-caption">Photo · Architecture</span>
+        </div>
+        <div class="scroll-tile" style="background:linear-gradient(135deg,#3a1040,#0f2040);">
+          Add image — images/strip-5.jpg
+          <span class="scroll-tile-caption">Animation · Type</span>
+        </div>
+        <div class="scroll-tile" style="background:linear-gradient(135deg,#1a2040,#0f2030);">
+          Add image — images/strip-6.jpg
+          <span class="scroll-tile-caption">Photo · Portrait</span>
+        </div>
+
+        <!-- ── Set 2 (duplicate — required for seamless loop) ──
+             Must mirror Set 1 exactly. -->
+        <div class="scroll-tile" aria-hidden="true">
+          Add image — images/strip-1.jpg
+          <span class="scroll-tile-caption">Photo · Spring shoot</span>
+        </div>
+        <div class="scroll-tile" aria-hidden="true" style="background:linear-gradient(135deg,#2a0f20,#804070);">
+          Add image — images/strip-2.jpg
+          <span class="scroll-tile-caption">Video · Title card</span>
+        </div>
+        <div class="scroll-tile" aria-hidden="true" style="background:linear-gradient(135deg,#0f1a40,#1a4070);">
+          Add image — images/strip-3.jpg
+          <span class="scroll-tile-caption">Motion · Loop study</span>
+        </div>
+        <div class="scroll-tile" aria-hidden="true" style="background:linear-gradient(135deg,#1a0f2e,#4a90e2);">
+          Add image — images/strip-4.jpg
+          <span class="scroll-tile-caption">Photo · Architecture</span>
+        </div>
+        <div class="scroll-tile" aria-hidden="true" style="background:linear-gradient(135deg,#3a1040,#0f2040);">
+          Add image — images/strip-5.jpg
+          <span class="scroll-tile-caption">Animation · Type</span>
+        </div>
+        <div class="scroll-tile" aria-hidden="true" style="background:linear-gradient(135deg,#1a2040,#0f2030);">
+          Add image — images/strip-6.jpg
+          <span class="scroll-tile-caption">Photo · Portrait</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── TABS ──
+      Three tabs switch between Videos, Photos, and Animations.
+      JavaScript controls which .media-section shows.
+    ── -->
+    <div class="media-tabs">
+      <div class="media-tabs-inner">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-video')">🎬 Videos</button>
+        <button class="tab-btn"        onclick="switchTab(this,'tab-photos')">📷 Photography</button>
+        <button class="tab-btn"        onclick="switchTab(this,'tab-animation')">✨ Animations</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+      TAB 1: VIDEOS
+    ══════════════════════════════════ -->
+    <section class="media-section active" id="tab-video">
+      <div class="video-gallery">
+
+        <div class="section-header fade-up">
+          <span class="section-label">Video Work</span>
+          <h2>Motion &amp; storytelling</h2>
+          <p>Video projects created with footage, editing, and multimedia techniques.</p>
+        </div>
+
+        <div class="video-feature">
+
+          <!--
+            ★ HOW TO ADD YOUR VIDEO:
+            Replace the .video-placeholder div with:
+            <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls poster="https://placehold.co/800x450?text=Video+Thumbnail"></video>
+            - controls = shows play/pause/volume buttons
+            - poster = thumbnail image shown before video plays
+          -->
+          <div class="video-card fade-up">
+            <div class="video-placeholder">
+              <span>🎬</span>
+              <p>Add your featured video here<br/><code>media/your-video.mp4</code></p>
+            </div>
+            <div class="video-card-body">
+              <!-- ★ Replace with your video title and description -->
+              <h3>Featured Video Project Title</h3>
+              <p>Describe what this video is about — the story you were trying to tell, how you made it, and what you learned in the process.</p>
+              <div class="video-tools">
+                <!-- ★ Replace with tools you actually used -->
+                <span class="tool-badge">Premiere Pro</span>
+                <span class="tool-badge">After Effects</span>
+                <span class="tool-badge">iPhone Camera</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+      TAB 2: PHOTOGRAPHY
+    ══════════════════════════════════ -->
+    <section class="media-section" id="tab-photos">
+      <div class="image-gallery">
+
+        <div class="section-header fade-up">
+          <span class="section-label">Photography</span>
+          <h2>Images &amp; visual storytelling</h2>
+          <p>
+            Photos I have taken and edited — from project documentation to
+            creative photography assignments.
+          </p>
+        </div>
+
+        <!--
+          CSS COLUMNS MASONRY LAYOUT
+          Images flow into columns automatically.
+          Click any image to open the lightbox.
+
+          ★ HOW TO ADD PHOTOS:
+          Replace each .photo-placeholder div with:
+          <img
+            src="https://placehold.co/600x400?text=Photo+1"
+            alt="Description of the photo"
+            onclick="openLightbox('https://placehold.co/600x400?text=Photo+1','Caption text')"
+          />
+          Then add the same caption in a .photo-caption span.
+        -->
+        <div class="photo-columns" id="photoColumns">
+
+          <div class="photo-item fade-up">
+            <div class="photo-placeholder">Add photo — images/photo1.jpg</div>
+            <span class="photo-caption">Caption for Photo 1</span>
+          </div>
+
+          <div class="photo-item fade-up">
+            <div class="photo-placeholder" style="height:280px;">Add photo — images/photo2.jpg</div>
+            <span class="photo-caption">Caption for Photo 2</span>
+          </div>
+
+          <div class="photo-item fade-up">
+            <div class="photo-placeholder" style="height:160px;">Add photo — images/photo3.jpg</div>
+            <span class="photo-caption">Caption for Photo 3</span>
+          </div>
+
+          <div class="photo-item fade-up">
+            <div class="photo-placeholder" style="height:240px;">Add photo — images/photo4.jpg</div>
+            <span class="photo-caption">Caption for Photo 4</span>
+          </div>
+
+          <div class="photo-item fade-up">
+            <div class="photo-placeholder" style="height:180px;">Add photo — images/photo5.jpg</div>
+            <span class="photo-caption">Caption for Photo 5</span>
+          </div>
+
+          <div class="photo-item fade-up">
+            <div class="photo-placeholder" style="height:300px;">Add photo — images/photo6.jpg</div>
+            <span class="photo-caption">Caption for Photo 6</span>
+          </div>
+
+          <!-- ★ Keep adding .photo-item divs for more photos! -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+      TAB 3: CSS ANIMATIONS
+      Live demos of CSS animations — these run purely in CSS!
+    ══════════════════════════════════ -->
+    <section class="media-section" id="tab-animation">
+      <div class="animation-gallery">
+
+        <div class="section-header fade-up">
+          <span class="section-label">CSS Animations</span>
+          <h2>Motion through code</h2>
+          <p>
+            These animations run with pure CSS — no video files, no JavaScript.
+            Replace these defaults with your own animated creations.
+          </p>
+        </div>
+
+        <div class="animation-grid">
+
+          <!-- ANIMATION DEMO 1: Pulse -->
+          <div class="animation-card fade-up">
+            <div class="animation-preview">
+              <!-- This div animates via the @keyframes pulse defined in the CSS -->
+              <div class="demo-pulse"></div>
+            </div>
+            <div class="animation-card-body">
+              <h3>Pulsing Element</h3>
+              <p>A circle that scales up and down smoothly using @keyframes.</p>
+              <!-- The key CSS property that makes it work -->
+              <div class="css-snippet">animation: pulse 2s ease-in-out infinite</div>
+            </div>
+          </div>
+
+          <!-- ANIMATION DEMO 2: Spin -->
+          <div class="animation-card fade-up">
+            <div class="animation-preview">
+              <div class="demo-spin"></div>
+            </div>
+            <div class="animation-card-body">
+              <h3>Spinning Gradient</h3>
+              <p>Uses conic-gradient combined with rotation animation.</p>
+              <div class="css-snippet">animation: spin 2s linear infinite</div>
+            </div>
+          </div>
+
+          <!-- ANIMATION DEMO 3: Float -->
+          <div class="animation-card fade-up">
+            <div class="animation-preview">
+              <div class="demo-float"></div>
+            </div>
+            <div class="animation-card-body">
+              <h3>Floating Card</h3>
+              <p>Gentle up-and-down float using translateY — great for hero elements.</p>
+              <div class="css-snippet">animation: float 3s ease-in-out infinite</div>
+            </div>
+          </div>
+
+          <!-- ANIMATION DEMO 4: Typing Cursor -->
+          <div class="animation-card fade-up">
+            <div class="animation-preview" style="background:#050509;">
+              <div class="demo-type">Hello World</div>
+            </div>
+            <div class="animation-card-body">
+              <h3>Blinking Cursor</h3>
+              <p>Simulates a typing cursor by animating the border-right color.</p>
+              <div class="css-snippet">animation: blink .8s step-start infinite</div>
+            </div>
+          </div>
+
+          <!--
+            ★ ADD YOUR OWN CSS ANIMATIONS HERE
+            Create a new .animation-card and put your CSS demo inside .animation-preview.
+            Add your @keyframes to the style block at the top.
+          -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TOOLS SECTION ── -->
+    <section class="tools-section">
+      <div class="tools-inner fade-up">
+        <span class="section-label">Tools I Use</span>
+        <h2>My multimedia toolkit</h2>
+
+        <div class="tools-grid">
+          <!-- ★ Replace icons and names with tools YOU actually use -->
+          <div class="tool-card">
+            <div class="tool-icon"><i class="ph ph-film-slate" aria-hidden="true"></i></div>
+            <div class="tool-name">Premiere Pro</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="ph ph-sparkle" aria-hidden="true"></i></div>
+            <div class="tool-name">After Effects</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="ph ph-palette" aria-hidden="true"></i></div>
+            <div class="tool-name">Photoshop</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="ph ph-figma-logo" aria-hidden="true"></i></div>
+            <div class="tool-name">Figma</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="ph ph-camera" aria-hidden="true"></i></div>
+            <div class="tool-name">Photography</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon"><i class="ph ph-lightbulb" aria-hidden="true"></i></div>
+            <div class="tool-name">Canva</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="cta-band">
+      <div class="cta-inner fade-up">
+        <div class="cta-text">
+          <h2>Interested in working together?</h2>
+          <p>I'm open to creative collaborations, feedback, and conversations.</p>
+        </div>
+        <a href="contact.html" class="btn-primary">Get in Touch →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Your Name · Web and Multimedia · NOVA Annandale</p>
+    <!-- Cross-link to a quieter version of this page. -->
+    <p style="margin-top:8px;font-size:.85rem;opacity:.8;">
+      Prefer less motion? <a href="no-animations/multimedia.html" style="color:inherit;text-decoration:underline;">Reduced-motion version →</a>
+    </p>
+  </footer>
+
+  <!-- ── LIGHTBOX MODAL ──
+    Hidden until a photo is clicked. Shows a large version of the image.
+  ── -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    // ── MOBILE NAV ──
+    function toggleMobileNav() {
+      document.getElementById("mobileNav").classList.toggle("open");
+    }
+    document.addEventListener("click", function(e) {
+      const nav = document.getElementById("mobileNav");
+      const toggle = document.querySelector(".mobile-toggle");
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) nav.classList.remove("open");
+    });
+
+    // ── TAB SWITCHER ──
+    // Shows the selected media section, hides all others.
+    function switchTab(btn, tabId) {
+      // Update button states
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+
+      // Show target section, hide others
+      document.querySelectorAll(".media-section").forEach(function(section) {
+        section.classList.remove("active");
+      });
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    // ── LIGHTBOX ──
+    // Opens a full-screen modal showing a large image.
+    function openLightbox(src, caption) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-img").alt = caption;
+      document.getElementById("lightbox-caption").textContent = caption;
+      document.getElementById("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden"; // prevent background scrolling
+    }
+
+    // Close lightbox when clicking outside the image or the × button
+    function closeLightbox(e) {
+      // If event exists and click was on the image itself, don't close
+      if (e && e.target === document.getElementById("lightbox-img")) return;
+      document.getElementById("lightbox").classList.remove("open");
+      document.body.style.overflow = ""; // restore scrolling
+    }
+
+    // Also close with Escape key
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // ── SCROLL ANIMATIONS ──
+    const observer = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    document.querySelectorAll(".fade-up").forEach(function(el) { observer.observe(el); });
+  </script>
+
+</body>
+</html>
